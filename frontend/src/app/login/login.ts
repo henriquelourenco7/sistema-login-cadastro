@@ -1,6 +1,6 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../services/auth';
 
 
@@ -12,7 +12,8 @@ import { Auth } from '../services/auth';
 })
 export class Login {
 
-  constructor(private auth: Auth,
+  constructor(private router: Router,
+    private auth: Auth,
     private cdr: ChangeDetectorRef) { }
 
   mensagem = 'Entre com seus dados para continuar';
@@ -33,12 +34,12 @@ export class Login {
     this.auth.login(this.email, this.senha).subscribe({
       next: (resposta) => {
         console.log(resposta);
+        localStorage.setItem('token', resposta.token);
+        this.router.navigate(['home']);
       },
       error: (erro) => {
         this.erroLogin = true;
-        console.log('erroLogin:', this.erroLogin);
         this.mensagem = erro.error;
-        console.log('mensagem:', this.mensagem);
         this.cdr.detectChanges();
       }
     });
