@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 export interface LoginResponse{
     mensagem: string;
@@ -14,7 +15,8 @@ export class Auth {
 
     private apiUrl = 'http://localhost:8080';
 
-    constructor(private http:HttpClient) {}
+    constructor(private http:HttpClient,
+        private router : Router){}
 
     login(email: string, senha: string) {
         return this.http.post<LoginResponse>(`${this.apiUrl}/login`, {email, senha}) ;
@@ -22,5 +24,10 @@ export class Auth {
 
     estaAutenticado(){
        return !!localStorage.getItem('token');
+    }
+
+    logout(){
+        localStorage.removeItem('token');
+        return this.router.navigate(['/login']);
     }
 }

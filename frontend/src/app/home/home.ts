@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Auth } from '../services/auth';
 
 @Component({
   imports: [],
@@ -14,7 +15,9 @@ export class Home implements OnInit {
   
   mensagem = '';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient,
+  private auth : Auth
+  ) {}
 
   testarAutenticacao(){
     this.http.get('http://localhost:8080/teste-autenticacao', {
@@ -26,6 +29,10 @@ export class Home implements OnInit {
 
   ngOnInit() {
     this.testarAutenticacao();
+  }
+
+  sair(){
+    this.auth.logout();
   }
 }
 
