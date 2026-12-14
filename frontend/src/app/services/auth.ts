@@ -19,4 +19,8 @@ export class Auth {
     login(email: string, senha: string) {
         return this.http.post<LoginResponse>(`${this.apiUrl}/login`, {email, senha}) ;
     }
+
+    estaAutenticado(){
+       return !!localStorage.getItem('token');
+    }
 }
