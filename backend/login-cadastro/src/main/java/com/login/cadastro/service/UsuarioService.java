@@ -120,6 +120,18 @@ public class UsuarioService {
 
 	}
 
+	public UsuarioResponse consultarMeuUsuario(String email) {
+
+		Usuario usuario = usuarioRepository.findByEmail(email);
+
+		if (usuario == null) {
+			throw new UsuarioNaoEncontradoException("Usuario nao encontrado");
+		}
+
+		return new UsuarioResponse(usuario);
+
+	}
+
 	public void validarToken(String token) {
 
 		RecuperacaoSenha tokenRecebido = recuperacaoSenhaRepository.findByToken(token);

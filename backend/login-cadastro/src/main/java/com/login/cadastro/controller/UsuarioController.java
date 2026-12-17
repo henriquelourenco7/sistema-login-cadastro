@@ -1,5 +1,6 @@
 package com.login.cadastro.controller;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -74,5 +75,11 @@ public class UsuarioController {
 	@GetMapping("/teste-autenticacao")
 	public String testeAutenticacao() {
 	    return "Autenticado com sucesso!";
+	}
+	
+	@GetMapping("/usuarios/me")
+	public UsuarioResponse consultarMeuUsuario(Authentication authentication) {
+		String email = authentication.getName();
+		return usuarioService.consultarMeuUsuario(email);
 	}
 }
